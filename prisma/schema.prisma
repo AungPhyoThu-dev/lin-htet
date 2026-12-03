@@ -22,7 +22,10 @@ model Product {
   id         String          @id @default(auto()) @map("_id") @db.ObjectId
   name       String
   price      Float
+  description String
+  rating  Float @default(0)
   salePrice  Float?
+  reviewCount Int @default(0)
   images     String[]
   category   productCategory
   stock      Int             @default(0)

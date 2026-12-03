@@ -1,5 +1,15 @@
-export async function  Products() {
+import { ProductAutoScrollPage } from "./ProductAutoScroll";
+import AllProducts from "./AllProducts";
+
+export default async function Products(){
     return(
-        <p>This is Product Page</p>
+        <div>
+            <ProductAutoScrollPage/>
+            <div>
+                <AllProducts/>
+            </div>
+        </div>
+        
+        
     )
 }

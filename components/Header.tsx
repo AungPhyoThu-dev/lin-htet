@@ -2,8 +2,8 @@ import { ShoppingBag,} from "lucide-react";
 import HeaderButton from "./HeaderButton";
 export default function Header(){
   return(
-    <div>
-     <div className="flex flex-row w-full p-2 sm:p-3 lg:p-2 border-b shadow-sm   justify-between">
+    <div className="sticky top-0 z-50 w-full">
+     <div className=" flex flex-row w-full p-2 sm:p-3 lg:p-2 border-b shadow-sm   justify-between bg-white">
       <div className="flex flex-row items-center">
     
            <ShoppingBag className="hidden sm:flex text-orange-500 mr-2 w-8 h-8 sm:w-5 sm:h-5 md:w-9 md:h-9 "/>
