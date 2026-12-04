@@ -9,7 +9,17 @@ const products=await prisma.product.findMany({
         stock:{
             gt:0
         }
-    }
+    },
+      select: {
+    id: true,
+    name: true,
+    description: true,
+    price: true,
+    salePrice: true,
+    images: true,
+    category: true,
+    rating: true
+  }
 })
 
     return(
