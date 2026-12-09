@@ -4,8 +4,10 @@ import { Card } from "./ui/card";
 import { Button } from "./ui/button";
 import { Field } from "./ui/field";
 import { Input } from "./ui/input";
+import Link from "next/link";
 import { DropdownMenu,DropdownMenuItem,DropdownMenuTrigger,DropdownMenuContent } from "./ui/dropdown-menu";
-import { useState } from "react";
+import { useState,useEffect,startTransition } from "react";
+import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import{Dialog,DialogTrigger,DialogContent,DialogFooter} from "./ui/dialog"
 type product={
@@ -22,20 +24,33 @@ type Props={
   products:product[]
 }
 export default function AllProducts({products}:Props){
-  const [storeCategory,setStoreCategory]=useState<string[]>([]);
+
+  const searchParam=useSearchParams();
+  const category=searchParam.get("category")
+  const [storeCategory,setStoreCategory]=useState<string[]>(category?[category]:[]);
+useEffect(()=>{
+  startTransition(()=>{
+    setStoreCategory(category?[category]:[]
+
+    )
+  })
+},[category])
   const [storePrices,setStorePrices]=useState("All prices")
   const[sortBy,setSortBy]=useState("Sort")
   const[storeValue,setStoreValue]=useState<string>("");
   const[search,setSearch]=useState<string>("");
   const[tempStoreCategory,setTempStoreCategory]=useState<string[]>([]);
+ 
   const [tempStorePrices,setTempStorePrices]=useState("All prices");
   const [tempSortBy,setTempSortBy]=useState("Sort");
+  const[open,setOpen]=useState<boolean>(false);
   const categories=[
     "Phones",
     "Laptops",
     "Audio",
     "Sneaker",
     "Game",
+    "Fashion", 
   ]
   const sort=[
     "Sort",
@@ -76,6 +91,7 @@ const sortFilter=[...filteredProducts].sort((a,b)=>{
  }
  return 0;
 })
+   
   return(
     <>
     <div className="w-full sm:w-[500px] mx-auto flex mt-5">
@@ -86,7 +102,8 @@ const sortFilter=[...filteredProducts].sort((a,b)=>{
     </div>
    <div className="flex flex-row justify-between mt-4 mx-2 sm:hidden">
     <div>
-      <Dialog onOpenChange={(open)=>{
+      <Dialog open={open} onOpenChange={(open)=>{
+        setOpen(open);
         if(open){
           setTempStoreCategory(storeCategory);
           setTempStorePrices(storePrices);
@@ -146,7 +163,12 @@ const sortFilter=[...filteredProducts].sort((a,b)=>{
       Reset
     </Button>
 
-    <Button
+    <Button onClick={()=>{
+     setStoreCategory(tempStoreCategory);
+     setStorePrices(tempStorePrices);
+     setSortBy(tempSortBy);
+     setOpen(false)
+    }}
       className="h-10 px-6 rounded-lg bg-blue-400 text-white"
     >
       Apply
@@ -219,7 +241,8 @@ const sortFilter=[...filteredProducts].sort((a,b)=>{
         {sortFilter.length>0?(         sortFilter.map((product)=>{
              
             return(
-               <Card key={product.id} className="w-full sm:min-h-auto   cursor-pointer flex flex-col mx-auto">
+<Link key={product.id} href={`/shop/products/${product.id}`}>
+   <Card className="w-full sm:min-h-auto   cursor-pointer flex flex-col mx-auto">
 <div>
    <div className="flex items-center gap-1 text-sm mb-1 mr-3 justify-end ">
     <Star
@@ -263,7 +286,8 @@ const sortFilter=[...filteredProducts].sort((a,b)=>{
 </div>
 
 
-            </Card>
+            </Card></Link>
+            
             )
            
 })):( <div className="col-span-full h-[500px] flex flex-col items-center justify-center py-20 text-center">

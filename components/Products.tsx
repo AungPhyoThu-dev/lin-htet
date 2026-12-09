@@ -1,3 +1,4 @@
+
 import { ProductAutoScrollPage } from "./ProductAutoScroll";
 import AllProducts from "./AllProducts";
 import {prisma,} from "@/lib/prisma";

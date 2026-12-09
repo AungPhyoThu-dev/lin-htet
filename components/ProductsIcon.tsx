@@ -11,7 +11,7 @@ import {
 import Link from "next/link";
 export default function ProductsIcons(){
   const navItems=[
-{ id: 1, name: "Phones", url: "/shop/products", icon: Smartphone, color: "text-white",bg:"bg-black" },
+{ id: 1, name: "Phones", url: `/shop/products`, icon: Smartphone, color: "text-white",bg:"bg-black" },
   { id: 2, name: "Laptops", url: "/shop/products", icon: Laptop, color: "text-gray-700" ,bg:"bg-blue-200"},
   { id: 3, name: "Audio", url: "/shop/products", icon: Headphones, color: "text-black" ,bg:"bg-green-300"},
   { id: 4, name: "Fashion", url: "/shop/products", icon: Shirt, color: "text-red-500",bg:"bg-amber-100" },
@@ -30,7 +30,7 @@ export default function ProductsIcons(){
             const Icon=item.icon;
             return(
               <div key={item.id}  >
-      <Link  href={item.url}  className="flex flex-col items-center justify-center gap-2 transition-all duration-200 hover:-translate-y-1">
+      <Link  href={`${item.url}?category=${item.name}`}  className="flex flex-col items-center justify-center gap-2 transition-all duration-200 hover:-translate-y-1">
       <div className={`p-3  gap-3 sm:gap-1 rounded-full ${item.bg}`}>
   <Icon className={`${item.color} size-4 sm:size-8` }/>
 </div>
