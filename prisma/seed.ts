@@ -38,7 +38,7 @@ async function main(): Promise<void> {
           fractionDigits: 1,
         }),
         reviewCount: faker.number.int({ min: 0, max: 500 }),
-        images: [faker.image.url()],
+        images: Array.from({ length: 4 }, () => faker.image.url()),
         category: faker.helpers.arrayElement(categories),
         stock: faker.number.int({ min: 0, max: 100 }),
         isFeatured: faker.datatype.boolean(),

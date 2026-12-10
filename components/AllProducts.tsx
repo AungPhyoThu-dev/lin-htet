@@ -198,7 +198,7 @@ const sortFilter=[...filteredProducts].sort((a,b)=>{
    </div>
      <div className="flex items-start mt-5 w-full max-w-[1400px] mx-auto gap-1 sm:gap-3">
     
-      <Card className="sm:w-[250px]  h-[580px] sticky top-20 self-start  hidden sm:flex">
+      <Card className="sm:w-[250px]  h-[600px] sticky top-20 self-start  hidden sm:flex">
         <div className="flex gap-2 ml-2 items-center">
           <Filter size={19} className="text-orange-500"/>
           <p  className="text-lg font-bold">Filters</p>
