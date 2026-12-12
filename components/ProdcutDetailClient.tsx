@@ -1,8 +1,9 @@
 "use client";
-import { Card } from "./ui/card";
+import { Card,CardFooter } from "./ui/card";
 import Image from "next/image";
 import { useState } from "react";
-import { Star } from "lucide-react";
+import { Star,ShoppingCart } from "lucide-react";
+import { Button } from "./ui/button";
 type Product={
   id:string,
   name:string,
@@ -77,7 +78,14 @@ export default function ProudctDetailClient({product}:Props){
             <h1 className="text-lg font-semibold mb-3">Product Description</h1>
             <p className="text-gray-600 leading-7 text-sm">{product.description}</p>
           </div>
+       
         </div>
+        <CardFooter className="border-none ">
+             <div  className="w-full flex flex-row justify-center gap-3 text-white ">
+           <Button className="w-[200px] h-8 sm:h-13  text-xs sm:text-[15px] bg-blue-400 cursor-pointer">Add to Cart  <ShoppingCart size={18} className="w-3 h-3 sm:w-5 sm:h-5"/></Button>
+              <Button  className="w-[200px] h-8 sm:h-13 text-xs sm:text-[15px]  bg-orange-400 cursor-pointer">Add to Wish  <ShoppingCart size={18} className="w-3 h-3 sm:w-5 sm:h-5"/></Button>
+          </div>
+        </CardFooter>
       </Card>
      
        

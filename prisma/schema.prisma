@@ -27,10 +27,50 @@ model Product {
   salePrice  Float?
   reviewCount Int @default(0)
   images     String[]
+  cartItem CartItem[]
   category   productCategory
   stock      Int             @default(0)
   isFeatured Boolean         @default(false)
   isActive   Boolean         @default(true)
   createdAt  DateTime        @default(now())
   updatedAt  DateTime        @updatedAt
+}
+
+model User{
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+  name String
+  bio String?
+  email String @unique
+  password String
+  image String?
+  session Session[]
+  cart Cart?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+}
+model Session{
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+  sessionId String @unique
+  userId String @db.ObjectId
+  expiresAt DateTime
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+   createdAt DateTime @default(now())
+}
+model Cart{
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+  userId String @unique @db.ObjectId
+  user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  items CartItem[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model CartItem{
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+  cartId String @db.ObjectId
+  productId String @db.ObjectId
+  quantity Int @default(1)
+  cart Cart @relation(fields:[cartId],references:[id],onDelete:Cascade)
+  product Product @relation(fields:[productId],references:[id],onDelete:Cascade)
+  createdAt DateTime @default(now())
 }
