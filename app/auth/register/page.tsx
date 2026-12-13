@@ -1,5 +1,5 @@
-import Register from "@/components/Register";
+import RegisterDialog from "@/components/RegisterDialog"
 
 export default function RegisterPage(){
-  return <Register/>
+  return <RegisterDialog/>
 }

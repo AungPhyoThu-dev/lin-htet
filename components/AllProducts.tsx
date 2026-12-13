@@ -37,6 +37,8 @@ useEffect(()=>{
 },[category])
   const [storePrices,setStorePrices]=useState("All prices")
   const[sortBy,setSortBy]=useState("Sort")
+  
+
   const[storeValue,setStoreValue]=useState<string>("");
   const[search,setSearch]=useState<string>("");
   const[tempStoreCategory,setTempStoreCategory]=useState<string[]>([]);

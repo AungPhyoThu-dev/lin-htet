@@ -56,6 +56,8 @@ model Session{
   expiresAt DateTime
   user User @relation(fields:[userId],references:[id],onDelete:Cascade)
    createdAt DateTime @default(now())
+    @@index([userId])
+  @@index([expiresAt])
 }
 model Cart{
   id String @id @default(auto()) @map("_id") @db.ObjectId
