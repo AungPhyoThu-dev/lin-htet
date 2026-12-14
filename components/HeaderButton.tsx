@@ -6,7 +6,7 @@ export default function HeaderButton(){
   return(
     <div className="flex flex-row sm:gap-6 gap-2 items-center sm:mr-4 mr-2 ">
     <div  className="sm:p-1 p-1 rounded-full border border-gray-200 hover:bg-orange-50 hover:text-orange-600 transition">
-      <Link href="/auth/register">
+      <Link href="/auth/login">
        <Button  variant="ghost"
           size="icon"
           className="rounded-full w-7 h-7 sm:w-11 sm:h-11 ">
