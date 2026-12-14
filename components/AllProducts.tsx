@@ -4,11 +4,13 @@ import { Card } from "./ui/card";
 import { Button } from "./ui/button";
 import { Field } from "./ui/field";
 import { Input } from "./ui/input";
+import{toast} from "sonner";
 import Link from "next/link";
 import { DropdownMenu,DropdownMenuItem,DropdownMenuTrigger,DropdownMenuContent } from "./ui/dropdown-menu";
 import { useState,useEffect,startTransition } from "react";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
+import AddToCart from "./AddToCart";
 import{Dialog,DialogTrigger,DialogContent,DialogFooter} from "./ui/dialog"
 type product={
   id:string,
@@ -67,7 +69,22 @@ useEffect(()=>{
     "$150 - $200",
     "Over $200",
   ]
- 
+ const handleClick=async(prodcutId:string)=>{
+  try {
+      const result=await AddToCart(prodcutId);
+  if(!result.success){
+   
+toast.error(result.message);
+    return;
+    
+
+  }
+     toast.success(result.message);
+  } catch (error) {
+     toast.error("Something went wrong. Please try again.");
+  }
+
+ }
 
 const handleCategory=(category:string)=>{
   setStoreCategory((prev)=>prev.includes(category)?prev.filter((item)=>item!==category):[...prev,category])
@@ -284,7 +301,12 @@ const sortFilter=[...filteredProducts].sort((a,b)=>{
 
 </div>
 <div className="w-[130px] sm:w-[180px] mx-auto p-1 border rounded-lg bg-orange-400 text-white text-center">
-  <Button className="w-[90%] h-8 sm:h-10 text-xs sm:text-sm">Add to Cart  <ShoppingCart size={15} className="w-3 h-3 sm:w-4 sm:h-4"/></Button>
+  <Button onClick={(e)=>{
+      e.preventDefault();
+e.stopPropagation();
+handleClick(product.id);
+
+  }} className="w-[90%] h-8 sm:h-10 text-xs sm:text-sm">Add to Cart  <ShoppingCart size={15} className="w-3 h-3 sm:w-4 sm:h-4"/></Button>
 </div>
 
 

@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import { Suspense } from "react";
 import SideBar from "@/components/Sidebar";
+import { Toaster } from "@/components/ui/sonner";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -30,8 +31,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 
         <main className="flex-1 pb-20">
           {children}
+    
         </main>
 <Suspense>
+    <Toaster
+  position="top-center"
+  richColors
+
+  expand={false}
+/>
      <SideBar />
 </Suspense>
      
