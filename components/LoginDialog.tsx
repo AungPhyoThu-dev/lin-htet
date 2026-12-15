@@ -5,7 +5,8 @@ import { Input } from "./ui/input";
 import { UserRound } from "lucide-react";
 import { useState } from "react";
 import Login from "./Login";
-import{Dialog,DialogTrigger,DialogContent,DialogFooter} from "./ui/dialog";
+import Link from "next/link";
+import{Dialog,DialogTrigger,DialogContent,DialogFooter,DialogHeader,DialogTitle} from "./ui/dialog";
 export default function LoginDialog(){
   const[error,setError]=useState("")
   const [open,setOpen]=useState(false)
@@ -31,7 +32,7 @@ setOpen(false);
  console.log("Login successful");
 }
   return(
-  <Dialog open={open} onOpenChange={setOpen}>
+  <Dialog open={open} onOpenChange={setOpen}   >
     <DialogTrigger
   render={
     <Button variant="ghost" size="icon">
@@ -39,19 +40,36 @@ setOpen(false);
     </Button>
   }
 />
-    <DialogContent className="w-[calc(100%-2rem)] sm:max-w-[425px]">
-       <form onSubmit={handleClick}  className="w-full mx-auto mt-10 gap-2 flex flex-col">
 
-    <Input placeholder="Email" type="email" value={formData.email} onChange={(e)=>{
+  <DialogContent className="w-[calc(100%-2rem)] sm:max-w-[425px] bg-white text-gray-900" >
+<DialogHeader>
+  <DialogTitle className="text-2xl font-bold text-center">
+    Lin Htet
+  </DialogTitle>
+   <p className="text-sm text-gray-500 text-center">
+        Welcome back! Please login to your account.
+      </p>
+</DialogHeader>
+       <form onSubmit={handleClick}  className="w-full mx-auto mt-5 gap-2 flex flex-col">
+     
+<p>Email</p>
+    <Input placeholder="you@example.com" type="email" value={formData.email} onChange={(e)=>{
       setFormData({...formData,email:e.target.value})
-    }} className="p-5"/>
-    <Input placeholder="password" type="password" className="p-5" value={formData.password} onChange={(e)=>{
+    }} className="p-5 focus-visible:ring-blue-500 focus-visible:border-blue-500"/>
+    <p>Password</p>
+    <Input placeholder="password" type="password" className="p-5 focus-visible:ring-blue-500 focus-visible:border-blue-500" value={formData.password} onChange={(e)=>{
       setFormData({...formData,password:e.target.value})
     }}/>
     {error&&(
   <p className="text-red-500 text-sm self-start">{error}</p>
 )}
-<Button  className="border bg-blue-500" type="submit">Submit</Button>
+<Button  className="border bg-orange-500 p-5 text-white mt-3" type="submit">Login</Button>
+<DialogFooter className="w-full flex flex-row justify-center items-center gap-2 sm:justify-center border-none">
+  <p>Don't have an account?</p>
+  <Link  href="/auth/register"    className="text-orange-500 font-semibold hover:underline" >
+  Sign up
+  </Link>
+</DialogFooter>
     </form>
     </DialogContent>
   </Dialog>
