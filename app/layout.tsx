@@ -37,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <Toaster
   position="top-center"
   richColors
-
+ offset="80px"
   expand={false}
 />
      <SideBar />

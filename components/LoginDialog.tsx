@@ -2,10 +2,13 @@
 import { emit } from "process";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
+import { UserRound } from "lucide-react";
 import { useState } from "react";
 import Login from "./Login";
+import{Dialog,DialogTrigger,DialogContent,DialogFooter} from "./ui/dialog";
 export default function LoginDialog(){
   const[error,setError]=useState("")
+  const [open,setOpen]=useState(false)
 const [formData,setFormData]=useState({
   email:"",
   password:""
@@ -24,15 +27,25 @@ setFormData({
   email:"",
   password:""
 })
+setOpen(false);
  console.log("Login successful");
 }
   return(
-      <form onClick={handleClick}  className="w-[500px] mx-auto mt-10 gap-2 flex flex-col">
+  <Dialog open={open} onOpenChange={setOpen}>
+    <DialogTrigger
+  render={
+    <Button variant="ghost" size="icon">
+      <UserRound />
+    </Button>
+  }
+/>
+    <DialogContent className="w-[calc(100%-2rem)] sm:max-w-[425px]">
+       <form onSubmit={handleClick}  className="w-full mx-auto mt-10 gap-2 flex flex-col">
 
-    <Input placeholder="Email" value={formData.email} onChange={(e)=>{
+    <Input placeholder="Email" type="email" value={formData.email} onChange={(e)=>{
       setFormData({...formData,email:e.target.value})
     }} className="p-5"/>
-    <Input placeholder="password" className="p-5" value={formData.password} onChange={(e)=>{
+    <Input placeholder="password" type="password" className="p-5" value={formData.password} onChange={(e)=>{
       setFormData({...formData,password:e.target.value})
     }}/>
     {error&&(
@@ -40,5 +53,8 @@ setFormData({
 )}
 <Button  className="border bg-blue-500" type="submit">Submit</Button>
     </form>
+    </DialogContent>
+  </Dialog>
+     
   )
 }

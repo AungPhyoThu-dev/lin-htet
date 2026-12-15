@@ -1,1 +1,11 @@
 @import "tailwindcss";
+
+[data-sonner-toaster][data-y-position="top"] {
+  top: 80px !important;
+}
+
+@media (max-width: 640px) {
+  [data-sonner-toaster][data-y-position="top"] {
+    top: 80px !important;
+  }
+}
