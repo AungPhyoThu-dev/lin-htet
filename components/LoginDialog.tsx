@@ -7,7 +7,7 @@ import { useState } from "react";
 import Login from "./Login";
 import Link from "next/link";
 import{Dialog,DialogTrigger,DialogContent,DialogFooter,DialogHeader,DialogTitle} from "./ui/dialog";
-export default function LoginDialog(){
+export default function LoginDialog({onSignUp}:{onSignUp:()=>void}){
   const[error,setError]=useState("")
   const [open,setOpen]=useState(false)
 const [formData,setFormData]=useState({
@@ -52,12 +52,12 @@ setOpen(false);
 </DialogHeader>
        <form onSubmit={handleClick}  className="w-full mx-auto mt-5 gap-2 flex flex-col">
      
-<p>Email</p>
+<p>Email address</p>
     <Input placeholder="you@example.com" type="email" value={formData.email} onChange={(e)=>{
       setFormData({...formData,email:e.target.value})
-    }} className="p-5 focus-visible:ring-blue-500 focus-visible:border-blue-500"/>
+    }} className="p-5 focus-visible:ring-blue-400 focus-visible:border-blue-400"/>
     <p>Password</p>
-    <Input placeholder="password" type="password" className="p-5 focus-visible:ring-blue-500 focus-visible:border-blue-500" value={formData.password} onChange={(e)=>{
+    <Input placeholder="password" type="password" className="p-5 focus-visible:ring-blue-400 focus-visible:border-blue-400" value={formData.password} onChange={(e)=>{
       setFormData({...formData,password:e.target.value})
     }}/>
     {error&&(
@@ -66,9 +66,12 @@ setOpen(false);
 <Button  className="border bg-orange-500 p-5 text-white mt-3" type="submit">Login</Button>
 <DialogFooter className="w-full flex flex-row justify-center items-center gap-2 sm:justify-center border-none">
   <p>Don't have an account?</p>
-  <Link  href="/auth/register"    className="text-orange-500 font-semibold hover:underline" >
+ <button type="button" onClick={()=>{
+  setOpen(false);
+  onSignUp()
+ }}  className="text-orange-500 font-semibold hover:underline">
   Sign up
-  </Link>
+ </button>
 </DialogFooter>
     </form>
     </DialogContent>

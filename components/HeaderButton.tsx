@@ -1,14 +1,14 @@
 "use client";
 import{UserRound,ShoppingCart } from "lucide-react";
 import {Button} from "@/components/ui/button";
-import LoginDialog from "./LoginDialog";
+import AuthDialog from "./AuthDialog";
 import Link from "next/link";
 export default function HeaderButton(){
   return(
     <div className="flex flex-row sm:gap-6 gap-2 items-center sm:mr-4 mr-2 ">
     <div  className="sm:p-1 p-1 rounded-full border border-gray-200 hover:bg-orange-50 hover:text-orange-600 transition">
-      <LoginDialog/>
- 
+  
+ <AuthDialog/>
     
     </div>
     <div  className="sm:p-1 p-1 rounded-full border border-gray-200 hover:bg-orange-50 hover:text-blue-600 transition">
