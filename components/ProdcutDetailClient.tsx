@@ -31,13 +31,13 @@ export default function ProudctDetailClient({product}:Props){
       <Image src={selectImage} alt={product.name} fill   className=" object-contain"/>
      </div>
    
-        <div className="grid grid-cols-4 gap-3 mt-1">
+        <div className="grid grid-cols-4 gap-3 mt-5">
           {product.images.slice(0,5).map((image,index)=>(
             <div key={index} onClick={()=>{
               setSelectImage(image)
-            }}   className={`border rounded-lg p-1 cursor-pointer ${selectImage===image?"border-blue-400":" border-gray-400"}  justify-center px-auto`}>
+            }}   className={`border  rounded-lg p-1 cursor-pointer ${selectImage===image?"border-blue-400":" border-gray-400"}  justify-center px-auto`}>
 <Image src={image} alt={product.name}  width={80}
-          height={80}  className="w-14 h-14 object-contain"/>
+          height={80}  className="w-14  h-14 object-contain"/>
             </div>
           ))}
         </div>

@@ -26,10 +26,11 @@ const relatedProducts=await prisma.product.findMany({
 if(!relatedProducts){
   return<div>RelatedProducts not found</div>
 }
+
   return(
     <>
       <ProductDetailClient product={product}/>
-      <RelatedProducts relatedProdcuts={relatedProducts}/>
+      <RelatedProducts relatedProducts={relatedProducts}/>
     </>
 
   )
