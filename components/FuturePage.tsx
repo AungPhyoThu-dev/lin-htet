@@ -103,7 +103,8 @@ export default function FuturePage({futureProducts}:Props){
           <div className=" lg:col-span-2 grid grid-cols-2 gap-3">
                {smallProdct.map((product)=>{
             return(
-             <Card key={product.id} className="flex-1">
+              <Link href={`/shop/products/${product.id}`}>
+              <Card key={product.id} className="flex-1">
               <CardContent>
                 <div className="flex  p-1 sm:w-[110px] w-[90px] rounded-xl gap-1 bg-[#2196F3] text-white items-center">
 <Rocket />
@@ -124,7 +125,8 @@ export default function FuturePage({futureProducts}:Props){
               <p className="text-orange-600 text-1xl font-bold">${product.price}</p>
             </div>
               </CardContent>
-              </Card>
+              </Card></Link>
+             
             )
           })}
           </div>

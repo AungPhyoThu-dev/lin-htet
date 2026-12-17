@@ -1,8 +1,10 @@
 "use client";
 import { Card, CardHeader,CardTitle,CardContent,CardAction } from "./ui/card";
 import { Button } from "./ui/button";
+import AddToCart from "./AddToCart";
 import Image from "next/image";
 import Link from "next/link";
+import{toast} from "sonner";
 import { Flame,Star,ArrowRight,ShoppingCart } from "lucide-react";
 type product={
   id:string
@@ -20,7 +22,22 @@ type Props={
 }
 
 export default function DiscountPage({discountProducts}:Props){
+const handleClick=async(prodcutId:string)=>{
+  try {
+      const result=await AddToCart(prodcutId);
+  if(!result.success){
+   
+toast.error(result.message);
+    return;
+    
 
+  }
+     toast.success(result.message);
+  } catch (error) {
+     toast.error("Something went wrong. Please try again.");
+  }
+
+ }
   return(
     <section className="sm:mt-5 mt-3">
       <div className="flex justify-center ">
@@ -40,7 +57,8 @@ export default function DiscountPage({discountProducts}:Props){
   const discountPrice=product.salePrice?Math.round(((product.price-product.salePrice)/product.price)*100):0;
   return(
     <div key={product.id}>
-      <Card className="w-full h-auto overflow-hidden gap-2 shadow-md hover:shadow-lg transition-shadow duration-300 border border-gray-200 ">
+      <Link href={`/shop/products/${product.id}`} className="group-block">
+       <Card className="w-full h-auto overflow-hidden gap-2 shadow-md hover:shadow-lg transition-shadow duration-300 border border-gray-200 ">
         <CardHeader>
           <CardTitle className="border w-[45px] rounded-lg text-white bg-orange-600 ">-{discountPrice}%</CardTitle>
 <CardAction>
@@ -81,14 +99,20 @@ export default function DiscountPage({discountProducts}:Props){
         </CardContent>
         
      <div className="w-[130px] sm:w-[180px] mx-auto p-1 border rounded-lg bg-blue-500 text-white text-center">
-  <Button className="w-[90%] ">
+  <Button  onClick={(e)=>{
+      e.preventDefault();
+e.stopPropagation();
+handleClick(product.id);
+
+  }} className="w-[90%] ">
     Add To Cart
     <ShoppingCart/>
   </Button>
 </div>
 
       
-      </Card>
+      </Card></Link>
+     
     </div>
   )
 })}
