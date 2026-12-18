@@ -4,7 +4,7 @@ import { Card } from "./ui/card";
 import { Button } from "./ui/button";
 import { Field } from "./ui/field";
 import { Input } from "./ui/input";
-import{toast} from "sonner";
+
 import Link from "next/link";
 import { DropdownMenu,DropdownMenuItem,DropdownMenuTrigger,DropdownMenuContent } from "./ui/dropdown-menu";
 import { useState,useEffect,startTransition } from "react";
@@ -70,22 +70,6 @@ useEffect(()=>{
     "$150 - $200",
     "Over $200",
   ]
- const handleClick=async(prodcutId:string)=>{
-  try {
-      const result=await AddToCart(prodcutId);
-  if(!result.success){
-   
-toast.error(result.message);
-    return;
-    
-
-  }
-     toast.success(result.message);
-  } catch (error) {
-     toast.error("Something went wrong. Please try again.");
-  }
-
- }
 
 const handleCategory=(category:string)=>{
   setStoreCategory((prev)=>prev.includes(category)?prev.filter((item)=>item!==category):[...prev,category])
