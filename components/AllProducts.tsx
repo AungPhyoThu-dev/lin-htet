@@ -9,6 +9,7 @@ import Link from "next/link";
 import { DropdownMenu,DropdownMenuItem,DropdownMenuTrigger,DropdownMenuContent } from "./ui/dropdown-menu";
 import { useState,useEffect,startTransition } from "react";
 import { useSearchParams } from "next/navigation";
+import AddToCartDialog from "./AddToCartDialog";
 import Image from "next/image";
 import AddToCart from "./AddToCart";
 import{Dialog,DialogTrigger,DialogContent,DialogFooter} from "./ui/dialog"
@@ -260,9 +261,11 @@ const sortFilter=[...filteredProducts].sort((a,b)=>{
         {sortFilter.length>0?(         sortFilter.map((product)=>{
              
             return(
-<Link key={product.id} href={`/shop/products/${product.id}`}>
-   <Card className="w-full sm:min-h-auto   cursor-pointer flex flex-col mx-auto">
+
+   <Card key={product.id} className="w-full sm:min-h-auto   cursor-pointer flex flex-col mx-auto">
+      <Link key={product.id} href={`/shop/products/${product.id}`}>
 <div>
+
    <div className="flex items-center gap-1 text-sm mb-1 mr-3 justify-end ">
     <Star
       size={15}
@@ -275,14 +278,14 @@ const sortFilter=[...filteredProducts].sort((a,b)=>{
 <Image src={product.images[0]} alt={product.name}   width={200}
   height={150}   className="w-full sm:h-40 h-32 object-contain group-hover:scale-110 transition-transform duration-500"/>
 </div>
-<div className="inline-flex justify-center ml-1 items-center rounded-full bg-blue-100 text-gray-600 px-1 py-1 -mt-2 text-[10px] sm:text-[10px] font-semibold  w-[60px]">
+<div className="inline-flex justify-center ml-1 items-center rounded-full bg-blue-100 text-gray-600 px-1 py-1 mt-2 text-[10px] sm:text-[10px] font-semibold  w-[60px]">
   {product.category}
 </div>
-<div className="font-semibold sm:text-sm text-[11px] ml-1 -mt-2"><p>{product.name}</p></div>
- <div className="text-xs font-semibold ml-1 sm:text-xs text-gray-600 truncate -mt-1 ">
+<div className="font-semibold sm:text-sm text-[11px] ml-1 mt-3"><p>{product.name}</p></div>
+ <div className="text-xs font-semibold ml-1 sm:text-xs text-gray-600 truncate mt-2 ">
           {product.description}
           </div>
-<div className="-mt-2">
+<div className="mt-4">
    {product.salePrice != null ? (
     <div className="flex flex-row gap-2 items-center ml-2">
       <p className="font-bold text-orange-500">
@@ -300,17 +303,13 @@ const sortFilter=[...filteredProducts].sort((a,b)=>{
   )}
 
 </div>
+</Link>
 <div className="w-[130px] sm:w-[180px] mx-auto p-1 border rounded-lg bg-orange-400 text-white text-center">
-  <Button onClick={(e)=>{
-      e.preventDefault();
-e.stopPropagation();
-handleClick(product.id);
-
-  }} className="w-[90%] h-8 sm:h-10 text-xs sm:text-sm">Add to Cart  <ShoppingCart size={15} className="w-3 h-3 sm:w-4 sm:h-4"/></Button>
+<AddToCartDialog product={product}/>
 </div>
 
 
-            </Card></Link>
+            </Card>
             
             )
            
