@@ -89,6 +89,7 @@ toast.error(result.message);
   }}   className="flex-1 sm:h-10 h-8 text-xs sm:text-sm bg-blue-400 border-gray-300 text-white cursor-pointer">Shopping</Button>
   <Button className="flex-1 sm:h-10 h-8 text-xs sm:text-sm bg-orange-400 border-gray-300 text-white cursor-pointer"onClick={()=>{
     router.push('/shop/cart')
+    setOpen(false);
   }}>View Cart</Button>
 </div>
 </div>

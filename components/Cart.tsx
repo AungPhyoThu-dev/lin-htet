@@ -13,7 +13,7 @@ export default async function Cart(){
           redirect("/auth/login");
     }
     const existCart=await prisma.cart.findUnique({
-        where:{id:user.id},
+        where:{userId:user.id},
         include:{
             items:{
         include:{
