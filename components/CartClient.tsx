@@ -28,14 +28,14 @@ export default  function CartClient({cartItems}:Props){
             <h1 className="text-2xl font-bold text-gray-800">Shopping Cart</h1>
             <span className="text-sm text-gray-600">  Review your selected products before checkout.</span>
         </div>
-         <div className="grid grid-cols-1 sm:grid-cols-2 flex flex-col">
+         <div className="grid grid-cols-1 sm:grid-cols-[2fr_1fr] gap-6 items-start">
             <div>
                 <Card >
     {
 cartItems.map((item)=>{
 return(
-    <div key={item.id} className="h-[400px]">
-         <div  className="flex flex-row">
+    <div key={item.id} className="border-b last:border-b-0 ">
+         <div  className="flex flex-row mb-3">
         <div className="border border-gray-400 p-2 ml-4">
             <Image src={item.product.images[0]} alt={item.product.name} width={50} height={50} className="w-20 h-20     object-contain"  />
         </div>
@@ -64,10 +64,13 @@ return(
   )}
 
 </div>
+<div>
+    <h1>Quantity</h1>
+</div>
 </div>
 
     </div>
-     <div className="w-full border-b border-gray-300 my-4" />
+   
     </div>
    
     
