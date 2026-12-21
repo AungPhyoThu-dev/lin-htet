@@ -3,7 +3,8 @@
 import { Card } from "./ui/card";
 import Image from "next/image";
 import { Separator } from "./ui/separator"
-
+import { Button } from "./ui/button";
+import { Trash2} from "lucide-react";
 type Product={
     id:string,
     name:string,
@@ -34,19 +35,43 @@ export default  function CartClient({cartItems}:Props){
     {
 cartItems.map((item)=>{
 return(
-    <div key={item.id} className="border-b last:border-b-0 ">
-         <div  className="flex flex-row mb-3">
+    <div className="select-none" key={item.id} >
+         <Card  className="flex flex-row mb-1 mx-5 shadow-md">
         <div className="border border-gray-400 p-2 ml-4">
             <Image src={item.product.images[0]} alt={item.product.name} width={50} height={50} className="w-20 h-20     object-contain"  />
         </div>
 
-<div className="flex flex-col ml-8 mt-2">
+<div className="flex flex-col ml-1 mt-2 flex-1 min-w-0">
         <div className="inline-flex justify-center  items-center rounded-full bg-blue-100 text-gray-600 px-1 py-1 mb-2 text-[10px] sm:text-[12px] font-semibold  w-[70px]">
   {item.product.category}
 </div>
-    <h1 className="text-[15px] font-semibold">{item.product.name}</h1>
 
-<div className="mt-3">
+   
+    <div className="flex justify-between items-center w-full">
+         <h1 className="text-[15px] font-semibold">{item.product.name}</h1>
+         <div className="flex flex-row items-center ">
+                <h1 className="mr-3 text-sm font-semibold text-gray-600">Quantity</h1>
+                <Button  variant="outline"
+      size="icon"
+      className="sm:h-7 sm:w-7 w-7 h-7 shadow-sm rounded-md border-gray-200 bg-gray-50 text-gray-700 hover:bg-gray-100 cursor-pointer">
+-
+                </Button>
+                 <span className="w-6 text-center text-sm font-semibold text-gray-800">
+      {item.quantity}
+    </span>
+    <Button  variant="outline"
+      size="icon"
+      className="sm:h-7 sm:w-7 w-7 h-7 rounded-md border-gray-200 bg-gray-50 shadow-sm text-gray-700 hover:bg-gray-100">
++
+    </Button>
+         </div>
+         <Button className="mr-4 text-red-500 cursor-pointer">
+          <Trash2  className="w-5 h-5"/>
+         </Button>
+
+</div>
+
+<div>
    {item.product.salePrice != null ? (
     <div className="flex flex-row gap-2 items-center ml-2">
       <p className="font-bold text-orange-500">
@@ -64,12 +89,10 @@ return(
   )}
 
 </div>
-<div>
-    <h1>Quantity</h1>
-</div>
+
 </div>
 
-    </div>
+    </Card>
    
     </div>
    

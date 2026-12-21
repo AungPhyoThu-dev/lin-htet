@@ -45,6 +45,9 @@ export default async function Cart(){
      )
     }
 
+async function AddQuantity(cartItemId:string) {
+
+}
     return(
        <>
        
