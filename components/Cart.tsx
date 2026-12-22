@@ -46,12 +46,42 @@ export default async function Cart(){
     }
 
 async function AddQuantity(cartItemId:string) {
-
+"use server";
+const existCartItem=await prisma.cartItem.findFirst({
+    where:{id:cartItemId},
+    include:{
+        product:true
+    }
+})
+if(!existCartItem){
+return{
+    success:false,
+    message:"CartItem is not exist"
+}
+}
+if(existCartItem.quantity>=existCartItem.product.stock){
+    return{
+        success:false,
+        message:"Sorry, not enough stock available"
+    }
+}
+await prisma.cartItem.update({
+    where:{id:cartItemId},
+    data:{
+        quantity:{
+            increment:1
+        }
+    }
+});
+return{
+    success:true,
+    message:"Quantity increase successful"
+}
 }
     return(
        <>
        
-       <CartClient cartItems={existCart.items}/>
+       <CartClient cartItems={existCart.items} AddQuantity={AddQuantity}/>
        </>
     )
 }

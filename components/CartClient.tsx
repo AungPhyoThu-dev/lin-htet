@@ -2,7 +2,7 @@
 
 import { Card } from "./ui/card";
 import Image from "next/image";
-import { Separator } from "./ui/separator"
+import { useRouter } from "next/navigation";
 import { Button } from "./ui/button";
 import { Trash2} from "lucide-react";
 type Product={
@@ -12,17 +12,23 @@ type Product={
     category:string,
     salePrice:number|null,
     price:number,
-    
+    stock:number
 }
 type CartItem={
 id:string,
 quantity:number,
+
 product:Product
 }
 type Props={
-    cartItems:CartItem[]
+    cartItems:CartItem[],
+    AddQuantity:(cartItemId:string)=>Promise<{
+        success:boolean,
+        message:string
+    }>
 }
-export default  function CartClient({cartItems}:Props){
+export default  function CartClient({cartItems,AddQuantity}:Props){
+    const router=useRouter();
     return(
         <div className="sm:w-[1400px] w-full mx-auto sm:my-10 my-6">
         <div className="mb-4">
@@ -59,7 +65,17 @@ return(
                  <span className="w-6 text-center text-sm font-semibold text-gray-800">
       {item.quantity}
     </span>
-    <Button  variant="outline"
+    <Button onClick={async(e)=>{
+e.stopPropagation();
+const result=await AddQuantity(item.id);
+if(!result.success){
+    console.log(result.message)
+};
+if(result.success){
+    router.refresh();
+}
+
+    }} variant="outline"
       size="icon"
       className="sm:h-7 sm:w-7 w-7 h-7 rounded-md border-gray-200 bg-gray-50 shadow-sm text-gray-700 hover:bg-gray-100">
 +
