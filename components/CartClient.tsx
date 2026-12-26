@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Button } from "./ui/button";
 import { Trash2} from "lucide-react";
+import{toast} from "sonner";
 type Product={
     id:string,
     name:string,
@@ -25,15 +26,23 @@ type Props={
     AddQuantity:(cartItemId:string)=>Promise<{
         success:boolean,
         message:string
+    }>,
+    DecreaseQuantity:(cartItemId:string)=>Promise<{
+        success:boolean,
+        message:string
+    }>,
+    RemoveCartItem:(cartItemId:string)=>Promise<{
+        success:boolean,
+        message:string
     }>
 }
-export default  function CartClient({cartItems,AddQuantity}:Props){
+export default  function CartClient({cartItems,AddQuantity,DecreaseQuantity,RemoveCartItem}:Props){
     const router=useRouter();
     return(
         <div className="sm:w-[1400px] w-full mx-auto sm:my-10 my-6">
         <div className="mb-4">
-            <h1 className="text-2xl font-bold text-gray-800">Shopping Cart</h1>
-            <span className="text-sm text-gray-600">  Review your selected products before checkout.</span>
+            <h1 className="text-2xl ml-1 sm:ml-0 font-bold text-gray-800">Shopping Cart</h1>
+            <span className="sm:text-sm text-[12px] text-gray-600 ml-2">  Review your selected products before checkout.</span>
         </div>
          <div className="grid grid-cols-1 sm:grid-cols-[2fr_1fr] gap-6 items-start">
             <div>
@@ -42,27 +51,57 @@ export default  function CartClient({cartItems,AddQuantity}:Props){
 cartItems.map((item)=>{
 return(
     <div className="select-none" key={item.id} >
-         <Card  className="flex flex-row mb-1 mx-5 shadow-md">
-        <div className="border border-gray-400 p-2 ml-4">
-            <Image src={item.product.images[0]} alt={item.product.name} width={50} height={50} className="w-20 h-20     object-contain"  />
+         <Card  className="flex  flex-row mb-1 sm:mx-5 mx-2 shadow-md">
+        <div className=" p-2 ml-4">
+            <Image src={item.product.images[0]} alt={item.product.name} width={50} height={50} className="sm:w-20 sm:h-20  w-25 h-36   object-contain"  />
         </div>
 
-<div className="flex flex-col ml-1 mt-2 flex-1 min-w-0">
+<div className="flex flex-col ml-1 sm:mt-2 flex-1 min-w-0">
         <div className="inline-flex justify-center  items-center rounded-full bg-blue-100 text-gray-600 px-1 py-1 mb-2 text-[10px] sm:text-[12px] font-semibold  w-[70px]">
   {item.product.category}
 </div>
 
    
-    <div className="flex justify-between items-center w-full">
-         <h1 className="text-[15px] font-semibold">{item.product.name}</h1>
-         <div className="flex flex-row items-center ">
+    <div className="sm:flex justify-between items-center w-full">
+         <h1 className="sm:text-[15px] text-[14px] font-semibold flex-1 min-w-0 sm:mb-0 mb-2 ">{item.product.name}</h1>
+         <div className="sm:mb-0 mb-2">
+   {item.product.salePrice != null ? (
+    <div className="flex flex-row gap-2 items-center sm:ml-2">
+      <p className="font-bold text-orange-500">
+        ${item.product.salePrice.toFixed(2)}
+      </p>
+
+      <p className="text-xs text-gray-500 line-through">
+         ${item.product.price.toFixed(2)}
+      </p>
+    </div>
+  ) : (
+    <p className="font-semibold  text-blue-500 ml-2">
+      ${item.product.price.toFixed(2)}
+    </p>
+  )}
+
+</div>
+         <div className="flex sm:flex-row flex-col sm:gap-4">
+             <div className="flex flex-row items-center sm:gap-2  ">
                 <h1 className="mr-3 text-sm font-semibold text-gray-600">Quantity</h1>
-                <Button  variant="outline"
+                <Button onClick={async(e)=>{
+                    e.stopPropagation();
+                    const result=await DecreaseQuantity(item.id);
+                    if(!result.success){
+                        console.log(result.success)
+                    }
+                    if (result.success) {
+            router.refresh();
+        } else {
+            console.log(result.message);
+        }
+                }} variant="outline"
       size="icon"
       className="sm:h-7 sm:w-7 w-7 h-7 shadow-sm rounded-md border-gray-200 bg-gray-50 text-gray-700 hover:bg-gray-100 cursor-pointer">
 -
                 </Button>
-                 <span className="w-6 text-center text-sm font-semibold text-gray-800">
+                 <span className="w-6 text-center text-sm font-semibold text-gray-800 flex justify-center tabular-nums">
       {item.quantity}
     </span>
     <Button onClick={async(e)=>{
@@ -81,30 +120,27 @@ if(result.success){
 +
     </Button>
          </div>
-         <Button className="mr-4 text-red-500 cursor-pointer">
-          <Trash2  className="w-5 h-5"/>
+         <Button onClick={async(e)=>{
+            e.stopPropagation();
+            const result=await RemoveCartItem(item.id);
+            if(!result.success){
+                toast.error(result.message)
+                console.log(result.message)
+            };
+            if(result.success){
+                toast.success(result.message)
+                router.refresh()
+            }
+          }} className="mr-4 text-red-500 cursor-pointer border  bg-red-600 text-white sm:mt-0 mt-3 shadow-md  w-18 h-8">
+            <p>Remove</p>
+          <Trash2   className="w-5 h-5 hidden sm:flex-1"/>
          </Button>
+         </div>
+        
 
 </div>
 
-<div>
-   {item.product.salePrice != null ? (
-    <div className="flex flex-row gap-2 items-center ml-2">
-      <p className="font-bold text-orange-500">
-        ${item.product.salePrice.toFixed(2)}
-      </p>
 
-      <p className="text-xs text-gray-500 line-through">
-         ${item.product.price.toFixed(2)}
-      </p>
-    </div>
-  ) : (
-    <p className="font-semibold  text-blue-500 ml-2">
-      ${item.product.price.toFixed(2)}
-    </p>
-  )}
-
-</div>
 
 </div>
 

@@ -78,10 +78,63 @@ return{
     message:"Quantity increase successful"
 }
 }
+async function DecreaseQuantity(cartItemId:string) {
+    "use server";
+    const existCartItem=await prisma.cartItem.findFirst({
+        where:{id:cartItemId},
+        include:{
+            product:true
+        }
+    })
+    if(!existCartItem){
+return{
+    success:false,
+    message:"CartItem is not exist"
+}
+}
+    if(existCartItem.quantity<=1){
+        return{
+            success:false,
+            message:"Minimum quantity is 1"
+        }
+    }
+    await prisma.cartItem.update({
+        where:{id:cartItemId},
+        data:{
+            quantity:{
+                decrement:1
+            }
+        }
+    })
+    return {
+        success:true,
+        message:"Quantity decrease successful"
+    }
+}
+async function RemoveCartItem(cartItemId:string) {
+    "use server";
+    const existCartItem=await prisma.cartItem.findFirst({
+        where:{id:cartItemId},
+       
+    })
+    if(!existCartItem){
+        return{
+            success:false,
+            message:"CartItem is not exist"
+        }
+    }
+    await prisma.cartItem.deleteMany({
+        where:{id:existCartItem.id}
+    })
+    return{
+        success:true,
+        message:"Remove CartItem Successful"
+    }
+}
     return(
        <>
        
-       <CartClient cartItems={existCart.items} AddQuantity={AddQuantity}/>
+       <CartClient cartItems={existCart.items} AddQuantity={AddQuantity} DecreaseQuantity={DecreaseQuantity} RemoveCartItem={RemoveCartItem}/>
        </>
     )
 }
