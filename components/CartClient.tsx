@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Button } from "./ui/button";
 import { Trash2} from "lucide-react";
+import { Separator } from "@/components/ui/separator";
 import{toast} from "sonner";
 type Product={
     id:string,
@@ -38,8 +39,11 @@ type Props={
 }
 export default  function CartClient({cartItems,AddQuantity,DecreaseQuantity,RemoveCartItem}:Props){
     const router=useRouter();
+    const SubTotal=cartItems.reduce(total,item)=>{
+        const price=
+    }
     return(
-        <div className="sm:w-[1400px] w-full mx-auto sm:my-10 my-6">
+        <div className="sm:w-[1300px] w-full mx-auto sm:my-10 my-6">
         <div className="mb-4">
             <h1 className="text-2xl ml-1 sm:ml-0 font-bold text-gray-800">Shopping Cart</h1>
             <span className="sm:text-sm text-[12px] text-gray-600 ml-2">  Review your selected products before checkout.</span>
@@ -62,9 +66,10 @@ return(
 </div>
 
    
-    <div className="sm:flex justify-between items-center w-full">
-         <h1 className="sm:text-[15px] text-[14px] font-semibold flex-1 min-w-0 sm:mb-0 mb-2 ">{item.product.name}</h1>
-         <div className="sm:mb-0 mb-2">
+    <div className="sm:flex  justify-between items-center w-full">
+        <div className="sm:mb-0 mb-2 flex sm:flex-col">
+             <h1 className="sm:text-[15px] text-[14px] font-semibold flex-1 min-w-0 sm:mb-2 mb-2 ">{item.product.name}</h1>
+                      <div className="sm:mb-3">
    {item.product.salePrice != null ? (
     <div className="flex flex-row gap-2 items-center sm:ml-2">
       <p className="font-bold text-orange-500">
@@ -82,7 +87,10 @@ return(
   )}
 
 </div>
-         <div className="flex sm:flex-row flex-col sm:gap-4">
+        </div>
+        
+
+         <div className="flex sm:flex-row flex-col sm:items-center sm:gap-4 sm:mb-5">
              <div className="flex flex-row items-center sm:gap-2  ">
                 <h1 className="mr-3 text-sm font-semibold text-gray-600">Quantity</h1>
                 <Button onClick={async(e)=>{
@@ -157,8 +165,25 @@ if(result.success){
 
             </div>
 
-<Card>
-Hi
+<Card className="border shadow-md">
+<div>
+<div className="flex  justify-between items-center">
+    
+    <div>
+        <h1 className="text-[20px] mb-1 ml-2 font-semibold  ">Order Summary</h1>
+        <p className="text-[12px] text-gray-600 ml-2 ">Review your purchase before checkout.</p>
+    </div>
+    <p className="mr-2 px-4 py-2 border-none text-white bg-green-500 rounded-lg">{cartItems.length} {cartItems.length>1?"items":"item"}</p>
+</div>
+<Separator className="my-4 w-[90%] mx-auto h-[1px] bg-gray-300" />
+<div>
+    <div>
+            <p>Subtotal</p>
+
+    </div>
+
+</div>
+</div>
 </Card>
      </div></div>
     
